@@ -231,3 +231,10 @@ or a different runtime. Until then, RNNoise is the light option.
 2. Denoise incoming audio (`RTCPeerConnection` `ontrack`).
 3. Store release: remove debug params, icons, privacy policy.
 4. Optional: faster "Lite" model (see GTCRN above).
+
+## License
+
+[MIT](LICENSE). Bundled third-party code and models keep their own licenses:
+RNNoise via [nnnoiseless](https://github.com/jneem/nnnoiseless) (BSD-3-Clause),
+[DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) (MIT / Apache-2.0),
+GTCRN model (MIT, see [dsp/models/README.md](dsp/models/README.md)).
