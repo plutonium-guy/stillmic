@@ -1,0 +1,22 @@
+{
+  "name": "stillmic",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Open-source on-device mic noise suppression browser extension",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node test/server.mjs",
+    "test:dsp": "cargo test --release --features dfn3,gtcrn --manifest-path dsp/Cargo.toml",
+    "test:e2e": "node test/e2e.mjs",
+    "test:processing": "node test/processing.mjs",
+    "test": "npm run test:dsp && npm run build && node test/e2e.mjs && node test/processing.mjs && node test/meter.mjs && node test/check.mjs",
+    "test:meter": "node test/meter.mjs",
+    "test:check": "node test/check.mjs",
+    "test:real-sites": "node test/real-sites.mjs"
+  },
+  "devDependencies": {
+    "binaryen": "^132.0.0",
+    "puppeteer": "^26.0.0"
+  }
+}

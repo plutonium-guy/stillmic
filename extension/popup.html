@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font: 13px system-ui, sans-serif; width: 290px; margin: 12px; color: #1d1d1f; }
+      h1 { font-size: 15px; margin: 0 0 10px; }
+      h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #666; margin: 14px 0 6px; }
+      label { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+      select, input[type="range"] { flex: 1; }
+      .muted { color: #666; font-size: 12px; }
+      .row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+      .row .k { width: 64px; color: #555; flex: none; }
+      .row .v { flex: 1; font-variant-numeric: tabular-nums; }
+      .bar { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+      .bar > div { height: 100%; width: 0; background: #4a7bd0; transition: width 0.2s; }
+      .bar.out > div { background: #2f9e62; }
+      .num { width: 64px; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+      .ok { color: #2f9e62; }
+      .warn { color: #b7791f; }
+      .bad { color: #c53030; }
+      [hidden] { display: none !important; }
+      .site { white-space: nowrap; }
+      #host { display: inline-block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+      details { margin-top: 10px; }
+      summary { cursor: pointer; color: #666; font-size: 12px; }
+      #status { margin-top: 6px; padding: 8px; background: #f3f3f3; border-radius: 6px; white-space: pre-wrap; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>StillMic</h1>
+    <label class="site"><input type="checkbox" id="site" /> Enable on <b id="host">this site</b></label>
+    <label>Mode
+      <select id="mode">
+        <option value="hd">HD (DeepFilterNet3)</option>
+        <option value="denoise">Standard (RNNoise)</option>
+        <option value="gate">Noise gate</option>
+        <option value="bypass">Bypass</option>
+      </select>
+    </label>
+    <label>HD max reduction <input type="range" id="atten" min="6" max="100" step="1" /> <span id="attenVal"></span></label>
+    <label>Gate threshold <input type="range" id="threshold" min="-80" max="-20" step="1" /> <span id="thresholdVal"></span></label>
+    <div class="muted">Turning a site on/off applies to the next call (rejoin). Switching to HD mutes the mic for about half a second while the model loads.</div>
+
+    <h2>Live</h2>
+    <div id="idle" class="muted">No active mic on this tab.</div>
+    <div id="live" hidden>
+      <div class="row"><span class="k">Engine</span><span class="v" id="engine"></span></div>
+      <div class="row"><span class="k">Delay</span><span class="v" id="latency"></span></div>
+      <div class="row"><span class="k">CPU</span><span class="v" id="cpu"></span></div>
+      <div class="row"><span class="k">Mic in</span><div class="bar"><div id="inBar"></div></div><span class="num" id="inDb"></span></div>
+      <div class="row"><span class="k">Sent</span><div class="bar out"><div id="outBar"></div></div><span class="num" id="outDb"></span></div>
+      <div class="row"><span class="k">Removed</span><span class="v" id="removed"></span></div>
+    </div>
+
+    <p><button id="check">Mic check: hear the difference…</button></p>
+
+    <details>
+      <summary>Diagnostics</summary>
+      <div id="status">No mic session on this tab yet.</div>
+    </details>
+    <script src="popup.js"></script>
+  </body>
+</html>

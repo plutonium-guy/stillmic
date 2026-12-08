@@ -1,0 +1,54 @@
+[package]
+name = "hushmic-dsp"
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+description = "StillMic audio DSP compiled to WebAssembly"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# DeepFilterNet3 ("HD" mode). Large (model embedded), wasm-only (too slow for wasm2js).
+dfn3 = ["dep:deep_filter", "dep:ndarray", "tract"]
+# GTCRN ("Lite" mode): tiny model, but needs tract too.
+gtcrn = ["dep:realfft", "dep:anyhow", "tract"]
+# Shared: tract ONNX runtime (pinned) + custom getrandom for wasm.
+tract = ["dep:getrandom", "dep:tract-core", "dep:tract-data", "dep:tract-hir", "dep:tract-linalg", "dep:tract-nnef", "dep:tract-onnx", "dep:tract-onnx-opl", "dep:tract-pulse", "dep:tract-pulse-opl"]
+
+[dependencies]
+nnnoiseless = { version = "0.5", default-features = false }
+deep_filter = { git = "https://github.com/Rikorose/DeepFilterNet", default-features = false, features = ["tract", "default-model"], optional = true }
+ndarray = { version = "0.15", optional = true }
+# tract links `rand` (for ONNX random ops DFN3 does not use). On wasm the
+# worklet provides no imports, so register a custom getrandom that errors.
+getrandom = { version = "0.2", features = ["custom"], optional = true }
+realfft = { version = "3", optional = true }
+anyhow = { version = "1", optional = true }
+# Pins only: libDF uses ndarray 0.15; tract >= 0.21.5 moved to ndarray 0.16
+# and breaks it. Versions match upstream DeepFilterNet's Cargo.lock.
+tract-core = { version = "=0.21.4", optional = true }
+tract-data = { version = "=0.21.4", optional = true }
+tract-hir = { version = "=0.21.4", optional = true }
+tract-linalg = { version = "=0.21.4", optional = true }
+tract-nnef = { version = "=0.21.4", optional = true }
+tract-onnx = { version = "=0.21.4", optional = true }
+tract-onnx-opl = { version = "=0.21.4", optional = true }
+tract-pulse = { version = "=0.21.4", optional = true }
+tract-pulse-opl = { version = "=0.21.4", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[[example]]
+name = "bench"
+required-features = ["dfn3", "gtcrn"]
+
+[[example]]
+name = "gtcrn_profile"
+required-features = ["gtcrn"]
