@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "StillMic",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Open-source, on-device microphone noise suppression for web calls. Audio never leaves your browser.",
   "permissions": [
     "storage",
@@ -9,7 +9,11 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "StillMic"
+    "default_title": "StillMic",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
   },
   "content_scripts": [
     {
@@ -48,5 +52,11 @@
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   }
 }

@@ -10,10 +10,12 @@
     "test:dsp": "cargo test --release --features dfn3,gtcrn --manifest-path dsp/Cargo.toml",
     "test:e2e": "node test/e2e.mjs",
     "test:processing": "node test/processing.mjs",
-    "test": "npm run test:dsp && npm run build && node test/e2e.mjs && node test/processing.mjs && node test/meter.mjs && node test/check.mjs",
+    "test": "npm run test:dsp && npm run build && node test/e2e.mjs && node test/processing.mjs && node test/meter.mjs && node test/check.mjs && npm run test:package",
     "test:meter": "node test/meter.mjs",
     "test:check": "node test/check.mjs",
-    "test:real-sites": "node test/real-sites.mjs"
+    "test:real-sites": "node test/real-sites.mjs",
+    "package": "node scripts/package.mjs",
+    "test:package": "node scripts/package.mjs && node test/package.mjs"
   },
   "devDependencies": {
     "binaryen": "^132.0.0",

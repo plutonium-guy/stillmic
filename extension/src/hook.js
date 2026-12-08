@@ -91,12 +91,17 @@
   }
 
   // Debug overrides for automated tests: ?hushmic_force=blob&hushmic_mode=bypass
+  // Store builds (npm run package) strip everything between the markers, so
+  // a web page cannot change StillMic's mode through its own URL.
   function debugParam(name) {
+    // __STILLMIC_DEBUG_BEGIN__
     try {
       return new URLSearchParams(location.search).get(name);
     } catch {
       return null;
     }
+    // __STILLMIC_DEBUG_END__
+    return null; // eslint-disable-line no-unreachable
   }
 
   function strategyOrder() {

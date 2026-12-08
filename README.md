@@ -1,5 +1,7 @@
 # StillMic
 
+<img src="assets/icon.svg" width="64" alt="StillMic icon">
+
 Open-source, on-device microphone noise suppression for web calls (Google Meet,
 Teams web, Zoom web, Jitsi, …). A browser extension: audio never leaves your
 machine, no account, no minute limits.
@@ -93,6 +95,11 @@ npm run build
 Then open `chrome://extensions`, turn on Developer mode, click **Load unpacked**
 and pick `extension/`.
 
+Store build: `npm run package` writes `dist/stillmic-<version>.zip` with the
+debug URL overrides removed. Publishing steps and listing text:
+[docs/chrome-web-store.md](docs/chrome-web-store.md). Privacy policy:
+[PRIVACY.md](PRIVACY.md).
+
 ## Tests
 
 ```sh
@@ -103,11 +110,13 @@ npm run test:e2e       # CSP matrix: loading strategy × page policy
 npm run test:processing  # speech + noise through each mode (macOS: uses `say`)
 npm run test:meter     # live meter reaches the popup; screenshots the popup
 npm run test:check     # Mic check page records all engines (macOS: uses `say`)
+npm run test:package   # store zip: still processes audio, ignores debug URL params
 npm run test:real-sites  # live public pages of Meet/Teams/Zoom/Jitsi/Discord/Whereby (network; not in `npm test`)
 npm run serve          # manual test pages: http://localhost:8787/{open,strict,nonce,teams,meet}/
 ```
 
-Debug-only URL params (used by the tests; **remove before store release**):
+Debug-only URL params (used by the tests; stripped from the store build by
+`npm run package`, checked by `npm run test:package`):
 `hushmic_force=<strategy>`, `hushmic_mode=hd|denoise|gate|bypass`,
 `hushmic_dsp=wasm|js`. Test page params: `auto=1`, `raw=1`, `windows=N`, `waitfor=hd`.
 
@@ -229,7 +238,7 @@ or a different runtime. Until then, RNNoise is the light option.
 
 1. Signed-in calls on Meet / Teams / Zoom: [docs/real-call-checklist.md](docs/real-call-checklist.md).
 2. Denoise incoming audio (`RTCPeerConnection` `ontrack`).
-3. Store release: remove debug params, icons, privacy policy.
+3. Chrome Web Store submission: [docs/chrome-web-store.md](docs/chrome-web-store.md).
 4. Optional: faster "Lite" model (see GTCRN above).
 
 ## License

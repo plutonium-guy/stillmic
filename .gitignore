@@ -6,3 +6,4 @@ extension/src/worklet.js
 extension/src/worklet-js.js
 extension/dsp/
 dsp/target-hd/
+dist/
